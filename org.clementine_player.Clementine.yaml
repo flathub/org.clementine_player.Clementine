@@ -142,8 +142,8 @@ modules:
     sources:
       - type: archive
         url: 
-          https://github.com/clementine-player/Clementine/releases/download/1.4.8/clementine-1.4.8.tar.xz
-        sha256: c9974f48a57dc386e0f406162ef3ba677f8b4d9fa7eeb695ff073c05a50a99eb
+          https://github.com/clementine-player/Clementine/releases/download/1.4.9/clementine-1.4.9.tar.xz
+        sha256: 85b1a0e875b409b7cb3edade458877b6bd16394985c798f248dcccf7f7b70ac7
         x-checker-data:
           type: json
           url: https://api.github.com/repos/clementine-player/Clementine/releases/latest
