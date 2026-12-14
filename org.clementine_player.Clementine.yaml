@@ -72,12 +72,15 @@ modules:
       - -Dprotobuf_BUILD_TESTS=OFF
     sources:
       - type: archive
-        url: https://github.com/protocolbuffers/protobuf/archive/v37.0.tar.gz
-        sha256: 4183b5142e70e8be782db7dcb63b97b6ae2e7583800d850c50d11d40ddf0f58f
+        url: https://github.com/protocolbuffers/protobuf/archive/v36.2.tar.gz
+        sha256: 7e7eaf580ec77f1a392ff1ab1013c13d3b04a6716f002f697f67f3c1113f0530
         x-checker-data:
           type: anitya
           project-id: 3715
           stable-only: true
+          # protobuf 37 needs abseil 20250814, newer than the KDE 6.11 SDK's.
+          versions:
+            '<': '37'
           url-template: https://github.com/protocolbuffers/protobuf/archive/v$version.tar.gz
     cleanup:
       - /bin
