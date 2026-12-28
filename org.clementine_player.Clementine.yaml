@@ -1,6 +1,6 @@
 app-id: org.clementine_player.Clementine
 runtime: org.kde.Platform
-runtime-version: '6.11'
+runtime-version: '6.12'
 sdk: org.kde.Sdk
 command: clementine
 finish-args:
@@ -72,15 +72,12 @@ modules:
       - -Dprotobuf_BUILD_TESTS=OFF
     sources:
       - type: archive
-        url: https://github.com/protocolbuffers/protobuf/archive/v36.2.tar.gz
-        sha256: 7e7eaf580ec77f1a392ff1ab1013c13d3b04a6716f002f697f67f3c1113f0530
+        url: https://github.com/protocolbuffers/protobuf/archive/v37.1.tar.gz
+        sha256: 8925a1372fbf57fdacf5968eb957f8f0812b25bbe4a683021cee06ce1073fad7
         x-checker-data:
           type: anitya
           project-id: 3715
           stable-only: true
-          # protobuf 37 needs abseil 20250814, newer than the KDE 6.11 SDK's.
-          versions:
-            '<': '37'
           url-template: https://github.com/protocolbuffers/protobuf/archive/v$version.tar.gz
     cleanup:
       - /bin
@@ -128,6 +125,11 @@ modules:
 
 
   - name: sparsehash
+    build-options:
+      # The tests use std::allocator<T>::rebind, which C++20 removed, and
+      # GCC 16 in the KDE 6.12 SDK defaults to C++20. The headers Clementine
+      # uses build fine either way.
+      cxxflags: -std=gnu++17
     sources:
       - type: archive
         url: https://github.com/sparsehash/sparsehash/archive/sparsehash-2.0.4.tar.gz
